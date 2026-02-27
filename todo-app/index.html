@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Todo App - Модули и API</title>
+    <!-- Подключение Tailwind CSS для стилизации -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение иконок Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .completed-task {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .filter-btn.active {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        /* Анимация появления задач */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .task-item {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-10 px-4">
+    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+        <!-- Шапка приложения -->
+        <header class="bg-blue-600 p-6 text-white text-center">
+            <h1 class="text-3xl font-bold uppercase tracking-wider">Мои Задачи</h1>
+            <p class="text-blue-100 mt-2">Управление проектами и приоритетами</p>
+        </header>
+
+        <!-- Форма добавления задач -->
+        <div class="p-6 border-b border-gray-100">
+            <form id="todo-form" class="flex flex-col md:flex-row gap-3">
+                <input 
+                    type="text" 
+                    id="todo-input" 
+                    placeholder="Что нужно сделать?" 
+                    class="flex-grow px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    required
+                >
+                <select 
+                    id="priority-select" 
+                    class="px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                    <option value="low">Низкий</option>
+                    <option value="medium" selected>Средний</option>
+                    <option value="high">Высокий</option>
+                </select>
+                <button 
+                    type="submit" 
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center"
+                >
+                    <i class="fas fa-plus mr-2"></i> Добавить
+                </button>
+            </form>
+        </div>
+
+        <!-- Фильтры -->
+        <div id="filters-container" class="px-6 py-4 flex justify-center gap-2 bg-gray-50">
+            <button data-filter="all" class="filter-btn active px-4 py-1 rounded-full border border-gray-300 text-sm font-medium transition-all">Все</button>
+            <button data-filter="active" class="filter-btn px-4 py-1 rounded-full border border-gray-300 text-sm font-medium transition-all">Активные</button>
+            <button data-filter="completed" class="filter-btn px-4 py-1 rounded-full border border-gray-300 text-sm font-medium transition-all">Выполненные</button>
+        </div>
+
+        <!-- Список задач -->
+        <ul id="todo-list" class="p-0 divide-y divide-gray-100 min-h-[300px]">
+            <!-- Задачи будут добавляться динамически -->
+        </ul>
+
+        <!-- Футер и кнопки управления -->
+        <div class="p-6 bg-gray-50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div id="stats-container" class="text-sm text-gray-600 font-medium">
+                Задач: <span id="total-count">0</span> | Выполнено: <span id="completed-count">0</span>
+            </div>
+            
+            <div class="flex gap-2">
+                <button 
+                    id="load-server-btn" 
+                    class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition-all flex items-center"
+                >
+                    <i class="fas fa-cloud-download-alt mr-2"></i> Загрузить с сервера
+                </button>
+                <button 
+                    id="clear-completed-btn" 
+                    class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm transition-all"
+                >
+                    <i class="fas fa-trash-alt mr-2"></i> Очистить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключение основного скрипта как модуля -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
